@@ -143,7 +143,7 @@ export function addPricePoint(productId, price) {
 }
 
 export function getPriceHistory(productId) {
-  return db.prepare(`SELECT price, checked_at FROM price_history WHERE product_id = ? ORDER BY checked_at DESC LIMIT 50`).all(productId);
+  return db.prepare(`SELECT price, checked_at FROM price_history WHERE product_id = ? ORDER BY checked_at DESC LIMIT 1000`).all(productId);
 }
 
 export function getLastPrice(productId) {
